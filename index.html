@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oii, Elaine! ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <audio id="musicaFundo" src="Ed Sheeran - Thinking out Loud.mp3" preload="auto" loop></audio>
+
+  <div id="app">
+    <div class="particles" id="particles"></div>
+
+    <div id="welcomeScreen" class="welcome-screen">
+      <span class="heart-big">💝</span>
+      <div class="title">Oii, Elaine!</div>
+      <button class="btn-confirmar" onclick="entrarNoConvite()">Abrir surpresa... 💌</button>
+    </div>
+
+    <div class="card" id="mainCard" style="display: none;">
+
+      <div id="mainContent">
+        <span class="heart-big">❤️</span>
+        <div class="title">Oii, Elaine!</div>
+        <p class="subtitle">Eu tenho pensado muito nisso...</p>
+        <div class="question">
+          Você toparia vir aqui em casa assistir o<br>
+          <span>jogo do Brasil na quarta?</span>
+        </div>
+        <div class="music-bar">
+          <div class="music-waves">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          Thinking Out Loud · Ed Sheeran
+        </div>
+        <div class="btn-area">
+          <button class="btn btn-yes" onclick="handleYes()">❤️ Sim!</button>
+          <button class="btn btn-no" id="noBtn" onmouseover="moverBotaoNao()" onclick="moverBotaoNao()">Não</button>
+        </div>
+        <p class="no-msg" id="noMsg"></p>
+      </div>
+
+      <div id="planContent" style="display: none;">
+        <div class="plan-title">Ótimo! Vamos planejar 🥰</div>
+        <p class="plan-sub">Me ajuda a preparar tudo direitinho</p>
+
+        <div class="plan-section">
+          <span class="plan-label">🕐 Que horas posso te buscar?</span>
+          <input type="time" class="plan-input" id="inputHora" />
+        </div>
+
+        <div class="plan-section">
+          <span class="plan-label">🍿 O que você quer comer?</span>
+          <div class="chips" id="chipsComida">
+            <div class="chip" onclick="toggleChip(this, 'comida')">🍿 Pipoca</div>
+            <div class="chip" onclick="toggleChip(this, 'comida')">🍕 Pizza</div>
+            <div class="chip" onclick="toggleChip(this, 'comida')">🥪 Lanche</div>
+            <div class="chip" onclick="toggleChip(this, 'comida')">🍗 Frango frito</div>
+            <div class="chip" onclick="toggleChip(this, 'comida')">🍫 Chocolate</div>
+            <div class="chip" onclick="toggleChip(this, 'comida')">🍕 + 🍿 Tudo!</div>
+          </div>
+        </div>
+ 
+        <div class="plan-section">
+          <span class="plan-label">🥤 O que vai querer beber?</span>
+          <div class="chips" id="chipsBebida">
+            <div class="chip" onclick="toggleChip(this, 'bebida')">🥤 Refrigerante</div>
+            <div class="chip" onclick="toggleChip(this, 'bebida')">🥛 Nescau</div>
+            <div class="chip" onclick="toggleChip(this, 'bebida')">🧃 Suco</div>
+            <div class="chip" onclick="toggleChip(this, 'bebida')">☕ Café</div>
+            <div class="chip" onclick="toggleChip(this, 'bebida')">🍵 Chá</div>
+            <div class="chip" onclick="toggleChip(this, 'bebida')">⚡ Energético</div>
+          </div>
+        </div>
+ 
+        <div class="plan-section">
+          <span class="plan-label">Você acha que o Brasil vai ganhar?</span>
+          <div class="chips" id="chipsPalpite">
+            <div class="chip" onclick="toggleChip(this, 'palpite')">✅ Claro que sim!</div>
+            <div class="chip" onclick="toggleChip(this, 'palpite')">😬 Torço mas não sei...</div>
+            <div class="chip" onclick="toggleChip(this, 'palpite')">😂 Vai dar zebra</div>
+            <div class="chip" onclick="toggleChip(this, 'palpite')">🤷 Não entendo de futebol</div>
+          </div>
+        </div>
+
+        <button class="btn-confirmar" onclick="confirmar()">Confirmar nosso date! 💕</button>
+      </div>
+
+      <div id="resultContent" class="result" style="display: none;">
+        <span class="result-emoji">🎉</span>
+        <div class="result-title">Obaaa!!! 😍</div>
+        <div class="result-summary" id="resultSummary"></div>
+        
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">Me chama no Whats! 💬</button>
+
+        <p class="result-text" style="margin-top: 1.5rem;">
+          Mal posso esperar! ❤️<br><br>
+          <em>"Take me into your loving arms,<br>kiss me under the light of a thousand stars..."</em>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
